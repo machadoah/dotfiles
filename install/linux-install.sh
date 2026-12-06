@@ -50,12 +50,17 @@ else
 fi
 
 # Install mise
-MISE_BIN="$HOME/.local/bin/mise"
+MISE_BIN="${MISE_INSTALL_PATH:-$(command -v mise 2>/dev/null || true)}"
+MISE_BIN="${MISE_BIN:-$HOME/.local/bin/mise}"
 if [[ -x "$MISE_BIN" ]]; then
     echo "✅ mise is already installed."
 else
     echo "📦 Installing mise..."
-    curl -fsSL https://mise.run | sh
+    curl -fsSL https://mise.run | MISE_INSTALL_PATH="$MISE_BIN" sh
+    if [[ ! -x "$MISE_BIN" ]]; then
+        echo "❌ mise was not installed at $MISE_BIN."
+        exit 1
+    fi
     echo "✅ mise installed successfully."
 fi
 
@@ -70,8 +75,8 @@ fi
 
 mkdir -p "$(dirname "$MISE_CONFIG_TARGET")"
 
-if [[ -L "$MISE_CONFIG_TARGET" && "$(readlink "$MISE_CONFIG_TARGET")" == "$MISE_CONFIG_SOURCE" ]]; then
-    echo "✅ ~/.config/mise/config.toml is already linked to the repository config."
+if [[ -e "$MISE_CONFIG_TARGET" && "$(readlink -f "$MISE_CONFIG_TARGET")" == "$(readlink -f "$MISE_CONFIG_SOURCE")" ]]; then
+    echo "✅ ~/.config/mise/config.toml already resolves to the repository config."
 else
     if [[ -e "$MISE_CONFIG_TARGET" || -L "$MISE_CONFIG_TARGET" ]]; then
         MISE_BACKUP="$MISE_CONFIG_TARGET.backup.$(date +%Y%m%d%H%M%S)"
