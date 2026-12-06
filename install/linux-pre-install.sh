@@ -3,7 +3,7 @@
 set -euo pipefail
 
 : << 'EOF'
-    Install Git, GitHub CLI, curl, and ZSH on a Linux system.
+    Install Git, GitHub CLI, curl, ZSH, unzip, and xz-utils on a Linux system.
 
     This script assumes a Debian/Ubuntu-based distribution (apt).
 EOF
@@ -20,9 +20,9 @@ echo "🔄 Updating and upgrading the system..."
 sudo apt update
 sudo apt upgrade -y
 
-# Install GitHub CLI, ZSH, curl, and git
-echo "📩 Installing GitHub CLI, ZSH, curl, and git..."
-sudo apt install -y gh zsh curl git
+# Install GitHub CLI, ZSH, curl, git, unzip, and xz-utils
+echo "📩 Installing GitHub CLI, ZSH, curl, git, unzip, and xz-utils..."
+sudo apt install -y gh zsh curl git unzip xz-utils
 echo "✅ Packages installed successfully."
 
 # Configure git credentials

@@ -49,6 +49,48 @@ else
     echo "✅ Starship installed."
 fi
 
+# Install mise
+MISE_BIN="$HOME/.local/bin/mise"
+if [[ -x "$MISE_BIN" ]]; then
+    echo "✅ mise is already installed."
+else
+    echo "📦 Installing mise..."
+    curl -fsSL https://mise.run | sh
+    echo "✅ mise installed successfully."
+fi
+
+# Link the repository mise config to the global config
+MISE_CONFIG_SOURCE="$REPO_ROOT/mise/config.toml"
+MISE_CONFIG_TARGET="$HOME/.config/mise/config.toml"
+
+if [[ ! -f "$MISE_CONFIG_SOURCE" ]]; then
+    echo "❌ $MISE_CONFIG_SOURCE not found."
+    exit 1
+fi
+
+mkdir -p "$(dirname "$MISE_CONFIG_TARGET")"
+
+if [[ -L "$MISE_CONFIG_TARGET" && "$(readlink "$MISE_CONFIG_TARGET")" == "$MISE_CONFIG_SOURCE" ]]; then
+    echo "✅ ~/.config/mise/config.toml is already linked to the repository config."
+else
+    if [[ -e "$MISE_CONFIG_TARGET" || -L "$MISE_CONFIG_TARGET" ]]; then
+        MISE_BACKUP="$MISE_CONFIG_TARGET.backup.$(date +%Y%m%d%H%M%S)"
+        echo "📦 Backing up existing mise config to $MISE_BACKUP"
+        mv "$MISE_CONFIG_TARGET" "$MISE_BACKUP"
+    fi
+
+    echo "🔗 Linking $MISE_CONFIG_SOURCE -> $MISE_CONFIG_TARGET"
+    ln -s "$MISE_CONFIG_SOURCE" "$MISE_CONFIG_TARGET"
+fi
+
+# Install the tools from the mise config
+echo "📦 Installing mise tools..."
+"$MISE_BIN" install --yes
+
+# Install Python interpreters with uv (Python stays under uv, not mise)
+"$MISE_BIN" exec -- uv python install --default
+"$MISE_BIN" exec -- uv python install 3.12 3.13 3.14
+
 # Install the repository Zsh config
 if [[ ! -f "$ZSHRC_SOURCE" ]]; then
     echo "❌ $ZSHRC_SOURCE not found."
@@ -72,5 +114,8 @@ fi
 echo "🔍 Verifying installations..."
 zsh --version
 starship --version
+"$MISE_BIN" --version
+"$MISE_BIN" config ls
+"$MISE_BIN" exec -- uv python list
 zsh -n "$ZSHRC_SOURCE"
 echo "✅ ZSH configuration completed. Restart your shell to apply changes."
