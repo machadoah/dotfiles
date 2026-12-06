@@ -134,22 +134,7 @@ zinit light zsh-users/zsh-completions
 ### STARSHIP
 eval "$(starship init zsh)"
 
-[[ -f "$HOME/.local/bin/env" ]] && . "$HOME/.local/bin/env"
-
-export NVM_DIR="$HOME/.nvm"
-[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
-[ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
-
-# bun completions
-[ -s "$HOME/.bun/_bun" ] && source "$HOME/.bun/_bun"
-
-# bun
-export BUN_INSTALL="$HOME/.bun"
-export PATH="$BUN_INSTALL/bin:$PATH"
-
-#THIS MUST BE AT THE END OF THE FILE FOR SDKMAN TO WORK!!!
-export SDKMAN_DIR="$HOME/.sdkman"
-[[ -s "$HOME/.sdkman/bin/sdkman-init.sh" ]] && source "$HOME/.sdkman/bin/sdkman-init.sh"
+export PATH="$HOME/.local/bin:$PATH"
 
 ### Git credentials
 
@@ -172,12 +157,10 @@ alias reditor="micro"
 # opencode
 export PATH="$HOME/.opencode/bin:$PATH"
 
-# Go (official tarball)
-if [[ -d "/usr/local/go/bin" ]]; then
-    export PATH="/usr/local/go/bin:$PATH"
-fi
-
 # Homebrew
 if [[ -x "/home/linuxbrew/.linuxbrew/bin/brew" ]]; then
     eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv zsh)"
 fi
+
+# mise
+eval "$(mise activate zsh)"
