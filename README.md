@@ -5,7 +5,6 @@ Esse repositório contém meus arquivos de configuração pessoal (dotfiles) par
 ## Estrutura do Repositório
 
 - `install/`: Scripts de instalação para configurar o ambiente.
-- `mise/`: Configuração de versões e ferramentas gerenciadas pelo mise.
 - `zed/`: Configurações do editor Zed.
 - `zsh/`: Configurações do Zsh.
 
@@ -53,30 +52,31 @@ Nele será configurado:
 - Plugins do ZSH (Zinit, fast-syntax-highlighting, autosuggestions, completions)
 - Starship prompt
 - mise (gerenciador de versões)
-- Link de `mise/config.toml` para `~/.config/mise/config.toml` (com backup)
-- Ferramentas do `mise/config.toml`, via `mise install`
-- Python 3.12–3.15 via `uv python install`
+- Ferramentas aplicadas ao config global do mise, via `mise use -g`
+- Python 3.12–3.14 + versão padrão do uv, via `uv python install`
 - Link do `zsh/my.zshrc` para `~/.zshrc` (com backup do arquivo anterior)
 
 ### Ferramentas gerenciadas
 
-As versões de Go, Java, Node.js, pnpm, uv, Bun, ruff e ty ficam em
-`mise/config.toml`. O Python continua sendo gerenciado pelo uv.
+As versões de Go, Java, Node.js, pnpm, uv, Bun, ruff e ty são aplicadas
+ao config global do mise (`~/.config/mise/config.toml`) pelo instalador,
+com `mise use -g`. O Python continua sendo gerenciado pelo uv.
 
-Para trocar uma versão:
+Para trocar uma versão nesta máquina:
 
 ```bash
 mise use -g node@22
 ```
 
-Como `~/.config/mise/config.toml` aponta para o arquivo do repositório,
-o comando atualiza o `mise/config.toml` versionado.
+O comando atualiza o config global. O repositório não é alterado; para
+reproduzir a mudança em outra máquina, ajuste a lista no
+`install/linux-install.sh`.
 
 > [!NOTE]
 > Os scripts de instalação assumem uma distribuição Debian/Ubuntu (usam `apt`).
 > Analise os scripts antes de executá-los para garantir que atendam às suas
-> necessidades. As versões e ferramentas refletem o meu setup; ajuste o
-> `mise/config.toml` conforme o seu ambiente.
+> necessidades. As versões e ferramentas refletem o meu setup; ajuste a
+> lista no `install/linux-install.sh` conforme o seu ambiente.
 
 ## Contribuição
 

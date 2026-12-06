@@ -10,6 +10,11 @@
 
 **Spec:** `docs/superpowers/specs/2026-12-06-mise-migration-design.md`
 
+> **Revisão 2026-12-06 (aplicada):** a abordagem de link do
+> `mise/config.toml` descrita nas Tasks 1–4 foi substituída por
+> `mise use -g` no instalador. O plano abaixo fica como registro
+> histórico; a fonte atual é o spec.
+
 ## Global Constraints
 
 - Alvos: Debian/Ubuntu + zsh; nada de macOS.
